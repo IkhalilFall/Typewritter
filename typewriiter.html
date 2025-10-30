@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Effet Machine à Écrire</title>
+
+  <style>
+    body {
+      background: #0e0e0e;
+      color: #00ffcc;
+      font-family: "Courier New", monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 2em;
+      border-right: 2px solid #00ffcc;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    h1 {
+      animation: blink 0.7s step-end infinite alternate;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="typewriter"></h1>
+
+  <script>
+  
+    const texts = [
+      "Bonjour, je suis un développeur web 👨🏾‍💻",
+      "Je crée des sites modernes et animés 🌐",
+      "Avec HTML, CSS et JavaScript 💻"
+    ];
+
+    // === VARIABLES ===
+    const element = document.getElementById("typewriter");
+    let textIndex = 0;  // index du texte actuel
+    let charIndex = 0;  // index du caractère actuel
+    let estsupprime= false; // savoir si on efface ou non
+
+    function type() {
+      const currentText = texts[textIndex]; // phrase actuelle
+      if (!estsupprime) {
+        // On écrit le texte lettre par lettre
+        element.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentText.length) {
+        
+          estsupprime = true;
+          setTimeout(type, 1500); // attends 1,5s avant d'effacer
+          return;
+        }
+      } else {
+        // On efface le texte
+        element.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          // Quand tout est effacé on passe à la phrase suivante
+          estsupprime = false;
+          textIndex = (textIndex + 1) % texts.length; 
+        }
+      }
+
+      // vitesse d’écriture / d’effacement
+      const speed = estsupprime ? 50 : 100;
+      setTimeout(type, speed);
+    }
+
+
+    type();
+  </script>
+
+</body>
+</html>
